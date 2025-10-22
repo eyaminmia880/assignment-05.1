@@ -1,0 +1,193 @@
+/* ==== Global Reset ==== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background-color: #f8f8f8;
+  padding: 20px;
+  
+}
+.main-section{
+  display: flex;
+  gap: 10px;
+}
+
+/* ==== Header ==== */
+.menu-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #e3e3e3;
+  padding: 14px 40px;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+  margin-bottom: 25px;
+  font-weight: bold;
+}
+
+.menu-container h3 {
+  font-size: 20px;
+  color: #222;
+}
+
+.price-color {
+  color: #0078ff;
+}
+
+/* ==== Main Layout ==== */
+.main-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 30px;
+}
+
+/* ==== Players Grid ==== */
+.players-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* default 3 per row */
+  gap: 20px;
+  flex: 2;
+}
+
+.players-btn {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  transition: all 0.2s ease;
+}
+
+.players-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+}
+
+.players-btn h5 {
+  font-size: 16px;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.add-btn {
+  margin-top: 8px;
+  padding: 8px 14px;
+  background-color: #0078ff;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  transition: background 0.2s ease;
+}
+
+.add-btn:hover {
+  background-color: #005fcc;
+}
+
+/* ==== Cart Section ==== */
+.cart-container {
+  flex: 1;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  height: fit-content;
+  position: sticky;
+  top: 20px; /* stays visible while scrolling */
+}
+
+.cart-container h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.cart-container hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 10px 0;
+}
+
+.selected-players {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  color: #444;
+  padding: 0 10px;
+}
+
+#selected-players-container {
+  min-height: 120px;
+  padding: 10px;
+  color: #555;
+}
+
+.padding {
+  padding: 0 10px;
+}
+
+.coupon-code {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10px;
+}
+
+.coupon-code input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  outline: none;
+}
+
+.coupon-code button {
+  margin-left: 10px;
+  padding: 6px 14px;
+  border: none;
+  background-color: #0078ff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.coupon-code button:hover {
+  background-color: #005fcc;
+}
+
+/* ==== Responsive Design ==== */
+
+/* For medium screens (tablets, half window) → 2 cards per row */
+@media (max-width: 1024px) {
+  .players-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .main-container {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+/* For smaller screens (mobile) → full width, stacked layout */
+@media (max-width: 700px) {
+  .main-container {
+    flex-direction: column;
+  }
+  .players-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cart-container {
+    width: 100%;
+    position: relative;
+    top: 0;
+  }
+}
